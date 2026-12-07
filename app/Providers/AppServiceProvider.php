@@ -314,6 +314,10 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
 
+        if (str_starts_with((string) config('app.url'), 'http://')) {
+            return;
+        }
+
         URL::forceScheme('https');
     }
 
