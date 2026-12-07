@@ -74,6 +74,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demo mode
+    |--------------------------------------------------------------------------
+    |
+    | Whether this instance is a public demonstration. The container seeds the example account when
+    | it starts, and the sign in screen arrives with its email address and password already written
+    | in, so a visitor only has to press Continue.
+    |
+    */
+    'demo_mode' => (bool) env('MONICA_DEMO_MODE', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Preview list
     |--------------------------------------------------------------------------
     |

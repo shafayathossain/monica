@@ -47,6 +47,12 @@ if expr "$1" : "apache" 1>/dev/null || [[ "$1" = "php-fpm" ]]; then
     php artisan monica:setup --deploy --force -vvv
     php artisan monica:setup --build --force -vvv
 
+    # A public demonstration signs everybody into the same example account, so it has to exist.
+    # The seeder writes nothing when the account is already there.
+    if [[ "${MONICA_DEMO_MODE:-false}" == "true" ]]; then
+        php artisan db:seed --class=ExampleAccountSeeder --force
+    fi
+
 fi
 
 exec "$@"

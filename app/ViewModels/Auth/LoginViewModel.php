@@ -34,6 +34,23 @@ class LoginViewModel extends GuestViewModel
         return $exists ? ExampleAccountSeeder::EMAIL : null;
     }
 
+    /** @return array{email: string, password: string}|null */
+    public function demoCredentials(): ?array
+    {
+        if (! config('monica.demo_mode')) {
+            return null;
+        }
+
+        if ($this->exampleAccountEmail() === null) {
+            return null;
+        }
+
+        return [
+            'email' => ExampleAccountSeeder::EMAIL,
+            'password' => ExampleAccountSeeder::PASSWORD,
+        ];
+    }
+
     public function exampleAccountName(): string
     {
         return ExampleAccountSeeder::FIRST_NAME.' '.ExampleAccountSeeder::LAST_NAME;

@@ -11,12 +11,17 @@ namespace Tests\Unit\ViewModels\Auth;
 
 use App\Enums\SsoProviderEnum;
 use App\Helpers\PasskeyAvailability;
+use App\Models\User;
 use App\ViewModels\Auth\LoginViewModel;
+use Database\Seeders\ExampleAccountSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class LoginViewModelTest extends TestCase
 {
+    use RefreshDatabase;
+
     #[Test]
     public function it_offers_passkeys_over_a_secure_connection(): void
     {
@@ -87,6 +92,35 @@ class LoginViewModelTest extends TestCase
         $this->credentials('github');
 
         $this->assertEquals([], new LoginViewModel()->providersToOffer());
+    }
+
+    #[Test]
+    public function it_fills_in_the_example_account_on_a_demonstration_instance(): void
+    {
+        config()->set('monica.demo_mode', true);
+        User::factory()->create(['email' => ExampleAccountSeeder::EMAIL]);
+
+        $this->assertEquals([
+            'email' => ExampleAccountSeeder::EMAIL,
+            'password' => ExampleAccountSeeder::PASSWORD,
+        ], new LoginViewModel()->demoCredentials());
+    }
+
+    #[Test]
+    public function it_fills_in_nothing_outside_a_demonstration_instance(): void
+    {
+        config()->set('monica.demo_mode', false);
+        User::factory()->create(['email' => ExampleAccountSeeder::EMAIL]);
+
+        $this->assertNull(new LoginViewModel()->demoCredentials());
+    }
+
+    #[Test]
+    public function it_fills_in_nothing_while_the_example_account_is_missing(): void
+    {
+        config()->set('monica.demo_mode', true);
+
+        $this->assertNull(new LoginViewModel()->demoCredentials());
     }
 
     private function credentials(string $provider): void

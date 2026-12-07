@@ -15,7 +15,7 @@
         type="email"
         id="email"
         :label="__('Email address')"
-        :value="old('email')"
+        :value="old('email', $viewModel->demoCredentials()['email'] ?? null)"
         placeholder="john@doe.com"
         autocomplete="username"
         :error="$errors->get('email')"
@@ -28,6 +28,7 @@
         type="password"
         id="password"
         :label="__('Password')"
+        :value="$viewModel->demoCredentials()['password'] ?? null"
         autocomplete="current-password"
         :error="$errors->get('password')"
         allowPasswordManager
